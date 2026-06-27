@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Attendance Report</h1>
+  {% if attendances %}
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Roll</th>
+            <th>Name</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for attendance in attendances %}
+            <tr>
+              <td>{{ attendance.date.isoformat() }}</td>
+              <td>{{ attendance.student.roll_number }}</td>
+              <td>{{ attendance.student.name }}</td>
+              <td>{{ attendance.status }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info">No attendance records yet.</div>
+  {% endif %}
+{% endblock %}

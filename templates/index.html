@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Students</h1>
+    <span class="badge bg-secondary">{{ today.isoformat() }}</span>
+  </div>
+  {% if students %}
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Roll</th>
+            <th>Name</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for student in students %}
+            <tr>
+              <td>{{ student.roll_number }}</td>
+              <td>{{ student.name }}</td>
+              <td>
+                {% set attendance = existing.get(student.id) %}
+                {% if attendance %}
+                  <span class="badge bg-success">{{ attendance.status }}</span>
+                {% else %}
+                  <span class="text-muted">Not marked</span>
+                {% endif %}
+              </td>
+              <td class="text-nowrap">
+                <div class="btn-group" role="group">
+                  <a class="btn btn-sm btn-outline-primary" href="{{ url_for('edit_student', student_id=student.id) }}">Edit</a>
+                  <form method="post" action="{{ url_for('delete_student', student_id=student.id) }}" style="display:inline" onsubmit="return confirm('Delete this student?');">
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="4">
+                <form class="row g-2 align-items-center" method="post" action="{{ url_for('mark_attendance') }}">
+                  <input type="hidden" name="student_id" value="{{ student.id }}">
+                  <input type="hidden" name="date" value="{{ today.isoformat() }}">
+                  <div class="col-auto">
+                    <select name="status" class="form-select form-select-sm" required>
+                      <option value="" disabled selected>Mark attendance</option>
+                      <option value="Present">Present</option>
+                      <option value="Absent">Absent</option>
+                      <option value="Late">Late</option>
+                    </select>
+                  </div>
+                  <div class="col-auto">
+                    <button class="btn btn-sm btn-primary" type="submit">Save</button>
+                  </div>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info">No students yet. Use "Add Student" to start.</div>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>{{ 'Edit Student' if student else 'Add Student' }}</h1>
+  <form method="post" class="row g-3">
+    <div class="col-md-6">
+      <label for="name" class="form-label">Name</label>
+      <input id="name" name="name" class="form-control" value="{{ student.name if student else '' }}" required>
+    </div>
+    <div class="col-md-6">
+      <label for="roll_number" class="form-label">Roll Number</label>
+      <input id="roll_number" name="roll_number" class="form-control" value="{{ student.roll_number if student else '' }}" required>
+    </div>
+    <div class="col-12">
+      <button class="btn btn-primary" type="submit">Save</button>
+      <a class="btn btn-secondary" href="{{ url_for('index') }}">Cancel</a>
+    </div>
+  </form>
+{% endblock %}
